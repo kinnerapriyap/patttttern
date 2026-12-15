@@ -1,3 +1,5 @@
+import math
+
 from .. import pts
 from utils.paths import generated_file
 from render.svg_rendering import render_svg
@@ -56,3 +58,5 @@ render_svg(
 )
 
 print(f"Generated in {output_file}")
+print(f"Distance s16-s17: {math.dist(pts['s16'], pts['s17']):.2f} mm")
+print(f"Distance s6-s7: {math.dist(pts['s6'], pts['s7']):.2f} mm")

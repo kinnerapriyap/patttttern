@@ -189,3 +189,37 @@ def move_shapes(shapes: Sequence[tuple], distance: float) -> list[tuple]:
             moved.append(shape)
 
     return moved
+
+
+def get_line_intersection(a1: Point, a2: Point, b1: Point, b2: Point) -> Point:
+    d1 = (a2[0] - a1[0], a2[1] - a1[1])
+    d2 = (b2[0] - b1[0], b2[1] - b1[1])
+    den = d1[0] * d2[1] - d1[1] * d2[0]
+    if den == 0:
+        raise ValueError("lines are parallel")
+
+    t = ((b1[0] - a1[0]) * d2[1] - (b1[1] - a1[1]) * d2[0]) / den
+    return (a1[0] + t * d1[0], a1[1] + t * d1[1])
+
+
+def _shape_points(shape: tuple) -> list[Point]:
+    kind = shape[0]
+    if kind in ("line", "dash"):
+        return [shape[1], shape[2]]
+    if kind in ("polyline", "french_curve"):
+        return list(shape[1])
+    if kind == "curve":
+        return [shape[1], shape[2]]
+    return []
+
+
+def arrange_in_row(pieces: Sequence[Sequence[tuple]], gap: float) -> list[tuple]:
+    arranged: list[tuple] = []
+    next_x = None
+    for piece in pieces:
+        xs = [p[0] for shape in piece for p in _shape_points(shape)]
+        if next_x is None:
+            next_x = min(xs)
+        arranged += move_shapes(piece, next_x - min(xs))
+        next_x += max(xs) - min(xs) + gap
+    return arranged

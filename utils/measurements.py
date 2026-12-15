@@ -67,6 +67,7 @@ body_rise = _profile["body_rise"]
 waist_to_floor = _profile["waist_to_floor"]
 waist_to_knee = _profile["waist_to_knee"]
 trouser_bottom_width = _profile["trouser_bottom_width"]
+jeans_bottom_width = _profile["jeans_bottom_width"]
 
 # Grading values derived from size, not stored in the profile.
 size_above_14 = max(size - 14, 0)

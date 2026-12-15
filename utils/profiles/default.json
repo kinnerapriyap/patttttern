@@ -32,5 +32,6 @@
   "body_rise": 300,
   "waist_to_floor": 1070,
   "waist_to_knee": 600,
-  "trouser_bottom_width": 240
+  "trouser_bottom_width": 240,
+  "jeans_bottom_width": 220
 }

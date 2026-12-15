@@ -33,18 +33,8 @@ def render_all_a4_patterns(output_dir=GENERATED_DIR, **kwargs):
 if __name__ == "__main__":
     results = render_all_a4_patterns(
         show_dashes=True,
-        show_points=False,
-        show_numbers=False,
-        show_notches=True,
-        notch_size_mm=8,
-        notch_count=3,
-        notch_inset_mm=1.5,
-        show_page_labels=True,
-        show_page_border=True,
-        page_border_color="black",
-        page_border_width_mm=0.6,
-        page_border_inset_mm=0.5,
-        show_test_square=True,
+        show_points=True,
+        show_numbers=True,
         test_square_mm=50,
     )
     print(f"Generated {len(results['front'])} A4 page(s) for front pattern")

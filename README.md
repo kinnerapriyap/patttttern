@@ -50,6 +50,45 @@ python run.py --list
 If a name matches more than one target, `run.py` lists the matches so you
 can be more specific (e.g. `no_dart_flare_shorts/front` instead of `front`).
 
+## A4 printing
+
+Tile a piece onto A4 pages with `a4.py`. Give it a pattern the same way as
+`run.py` (name, path, or dotted module), or the generated `.svg` file:
+
+```bash
+python a4.py skirt/base/main
+python a4.py generated/aldrich_tailored_skirt/base/main.svg
+python a4.py front back --profile <name>
+```
+
+It re-renders the piece with the chosen profile, then writes the pages and a
+combined PDF next to the full-size SVG:
+
+```
+generated/aldrich_tailored_skirt/base/a4/main_a4_cover.svg
+generated/aldrich_tailored_skirt/base/a4/main_a4_A1.svg ...
+generated/aldrich_tailored_skirt/base/a4/main_a4.pdf
+```
+
+The first page is a cover with a map of the pages, a 50 mm test square and
+the assembly steps. Pages are labelled like a map: rows are letters and
+columns are numbers. Pages with nothing on them are left out, and portrait or
+landscape is chosen to use fewer sheets.
+
+To put it together:
+
+1. Print at 100% / "Actual size" and check the test square.
+2. Each page has a thin border line around the drawing. Where the margin says
+   "cut on the line", cut along the border line.
+3. Lay that cut edge on the next page's border line so the half-diamonds make
+   whole diamonds, and tape it. The uncut margin underneath holds the tape.
+
+The drawing never repeats across pages, so the lines meet exactly at the cut.
+
+Old pages for that piece are removed first, since a size change can change
+the page grid. The PDF needs `pip install svglib reportlab`; without them
+only the SVG pages are written.
+
 ## Measurement profiles
 
 Body measurements live in `utils/profiles/<name>.json`, one file per person.

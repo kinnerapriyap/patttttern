@@ -6,12 +6,9 @@ def _curve_controls(start, end, k):
     return c1, c2
 
 
-def build_french_curve_path(points, k):
+def french_curve_segments(points, k):
     pts = [tuple(p) for p in points]
-    if len(pts) < 2:
-        return ""
-
-    path = [f"M {pts[0][0]},{pts[0][1]}"]
+    segments = []
     for i in range(len(pts) - 1):
         p0 = pts[i - 1] if i > 0 else pts[i]
         p1 = pts[i]
@@ -20,6 +17,18 @@ def build_french_curve_path(points, k):
 
         c1 = (p1[0] + (p2[0] - p0[0]) / k, p1[1] + (p2[1] - p0[1]) / k)
         c2 = (p2[0] - (p3[0] - p1[0]) / k, p2[1] - (p3[1] - p1[1]) / k)
+        segments.append((p1, c1, c2, p2))
+    return segments
+
+
+def build_french_curve_path(points, k):
+    segments = french_curve_segments(points, k)
+    if not segments:
+        return ""
+
+    start = segments[0][0]
+    path = [f"M {start[0]},{start[1]}"]
+    for _, c1, c2, p2 in segments:
         path.append(f"C {c1[0]},{c1[1]} {c2[0]},{c2[1]} {p2[0]},{p2[1]}")
 
     return " ".join(path)
